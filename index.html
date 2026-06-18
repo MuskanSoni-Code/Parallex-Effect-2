@@ -2,33 +2,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parallex Effect 2</title>
-    <link rel="stylesheet" href="./style.css" />
+    <title>Solar Eclipse</title>
   </head>
+  <style>
+    * {
+      margin: 0%;
+      padding: 0%;
+      box-sizing: border-box;
+    }
+    body {
+      background-image: url("https://static.vecteezy.com/system/resources/previews/011/008/883/original/sunrise-morning-with-orange-yellow-and-pink-sky-dramatic-twilight-landscape-with-sunset-sky-in-evening-horizon-beautiful-nature-banner-of-sunrise-or-sunlight-for-four-seasons-background-vector.jpg");
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      position: absolute;
+      top: 5%;
+      left: 40%;
+      font-size: 50px;
+      color: white;
+    }
+    #Sun {
+      height: 160px;
+      width: 160px;
+      border-radius: 100%;
+      background-color: yellow;
+      position: relative;
+      z-index: 1;
+    }
+    #moon {
+      position: relative;
+      z-index: 1;
+      height: 160px;
+      width: 160px;
+      border-radius: 100%;
+      background-color: black;
+      background-image: url("https://tse1.mm.bing.net/th/id/OIP.h8cWaC_zvXENLttL-NtkrwHaEK?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3");
+      animation: moon 4s linear infinite;
+    }
+    #night {
+      z-index: -1;
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background-image: url("https://tse1.mm.bing.net/th/id/OIP.h8cWaC_zvXENLttL-NtkrwHaEK?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3");
+      background-size: cover;
+      animation: night 4s linear infinite;
+    }
+    @keyframes moon {
+      from {
+        transform: translatex(200px);
+      }
+
+      to {
+        transform: translateX(-200px);
+      }
+    }
+    @keyframes night {
+      0%,
+      35% {
+        opacity: 0;
+      }
+      65%,
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+  </style>
   <body>
-    <section class="section-1">
-      <div>
-        <h2>Parallex Effect</h2>
-        <p>The Best Moment</p>
-      </div>
-    </section>
-    <section class="section-2">
-      <div>
-        <h2>Code by Muskan</h2>
-        <p>Feel The Nature</p>
-      </div>
-    </section>
-    <section class="section-3">
-      <div>
-        <h2>Feel The Nature</h2>
-        <p>The Best Moment</p>
-      </div>
-    </section>
-    <section class="section-4">
-      <div>
-        <h2>Sunset Time</h2>
-        <p>Feel the Sunset</p>
-      </div>
-    </section>
+    <h1>Solar Eclipse</h1>
+    <div id="Sun"></div>
+    <div id="moon"></div>
+    <div id="night"></div>
   </body>
 </html>
